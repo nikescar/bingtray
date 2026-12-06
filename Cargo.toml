@@ -30,9 +30,7 @@ sys-locale = "0.3"
 egui = { version = "0.33", default-features = false, features = ["default_fonts"] }
 eframe = { version = "0.33", default-features = false, features = [
     "default_fonts",
-    "glow",
     "persistence",
-    "android-native-activity",
 ] }
 egui_extras = { version = "0.33", default-features = false, features = ["image", "svg", "default", "all_loaders"] }
 egui-material3 = { git = "https://github.com/nikescar/egui-material3/", branch = "0.33", default-features = false }
