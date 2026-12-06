@@ -3315,7 +3315,7 @@ impl BingtrayApp {
                 &tr!("dialog-loading-images"),
                 &mut self.bing_loading_dialog_open,
             )
-            .content(|ui| {
+            .content(|ui, _open| {
                 ui.vertical_centered(|ui| {
                     ui.set_max_width(400.0);
                     ui.add_space(20.0);
