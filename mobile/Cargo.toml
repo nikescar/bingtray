@@ -35,7 +35,7 @@ smol = "2.0"
 
 # UI framework
 egui = { workspace = true }
-eframe = { workspace = true, features = ["glow", "default_fonts", "wayland", "x11"] }
+eframe = { workspace = true }
 egui_extras = { workspace = true }
 egui-material3 = { workspace = true }
 
@@ -77,6 +77,7 @@ android_logger = { version = "0.15", default-features = false }
 android-activity = { version = "0.6", default-features = false, features = ["native-activity"] }
 ndk-sys = { version = "0.6.0", default-features = false }
 eframe = { workspace = true, default-features = false, features = ["default_fonts","glow","android-native-activity"] }
+egui-material3 = { workspace = true, features = ["glow"] }
 libsqlite3-sys = { version = "0.30", features = ["bundled"] }
 
 # Windows-specific dependencies
@@ -90,13 +91,15 @@ windows = { version = "0.58", features = [
     "Win32_System_Com",
     "Win32_Foundation",
 ] }
-eframe = { workspace = true, default-features = false, features = ["default_fonts","glow"] }
+eframe = { workspace = true, default-features = false, features = ["default_fonts","wgpu"] }
+egui-material3 = { workspace = true, features = ["wgpu"] }
 libsqlite3-sys = { version = "0.30", features = ["bundled"] }
 
 # macOS-specific dependencies
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2-core-foundation = { version = "0.3", features = ["CFRunLoop"] }
-eframe = { workspace = true, default-features = false, features = ["default_fonts","glow"] }
+eframe = { workspace = true, default-features = false, features = ["default_fonts","wgpu"] }
+egui-material3 = { workspace = true, features = ["wgpu"] }
 
 # Linux-specific dependencies
 [target.'cfg(target_os = "linux")'.dependencies]
@@ -104,6 +107,7 @@ gtk = "0.18"
 tray-icon = { version = "0.24", default-features = false, features = ["gtk"] }
 tao = "0.33"
 eframe = { workspace = true, default-features = false, features = ["default_fonts","glow","x11", "wayland"] }
+egui-material3 = { workspace = true, features = ["glow","x11", "wayland"] }
 
 # Unix X11-specific dependencies (Linux, BSDs, etc. - excludes macOS)
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
@@ -117,6 +121,7 @@ js-sys = "0.3"
 web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
 arrow = { version = "54", default-features = false, features = ["ipc"] }
 eframe = { workspace = true, default-features = false, features = ["default_fonts","glow"] }
+egui-material3 = { workspace = true, features = ["glow"] }
 
 [dev-dependencies]
 tempfile = "3.8"
