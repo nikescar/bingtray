@@ -3928,6 +3928,7 @@ impl BingtrayApp {
         self.update_status.clear();
         self.update_available = false;
 
+        #[cfg(not(target_os = "windows"))]
         match crate::install::check_update() {
             Ok(info) => {
                 self.update_checking = false;
@@ -3946,6 +3947,12 @@ impl BingtrayApp {
                 self.update_checking = false;
                 self.update_status = format!("{}: {}", tr!("update-error"), e);
             }
+        }
+
+        #[cfg(target_os = "windows")]
+        {
+            self.update_checking = false;
+            self.update_status = "Please download updates manually from GitHub".to_string();
         }
     }
 
@@ -3975,7 +3982,7 @@ impl BingtrayApp {
             return;
         }
 
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(any(target_os = "android", target_os = "windows")))]
         {
             use crate::install_stt::InstallResult;
 

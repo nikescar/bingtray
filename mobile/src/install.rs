@@ -1076,37 +1076,13 @@ fn replace_binary(new_binary: &PathBuf, paths: &InstallPaths, version: Option<&s
     if let Some(ver) = version {
         log::info!("Performing post-installation cleanup for version: {}", ver);
 
-        log::info!("Cleaning up old installations...");
-        match cleanup_old_installations(paths, Some(ver)) {
-            Ok(_) => log::debug!("Old installations cleaned up successfully"),
-            Err(e) => log::warn!("Failed to clean up old installations (non-critical): {}", e),
-        }
-
-        // Update shortcuts to point to new binary
-        #[cfg(target_os = "windows")]
+        #[cfg(not(target_os = "windows"))]
         {
-            log::info!("Updating Windows shortcuts...");
-
-            if let Some(ref start_menu) = paths.start_menu_entry {
-                log::info!("Updating Start Menu shortcut: {}", start_menu.display());
-                match create_windows_shortcut(&dest, start_menu) {
-                    Ok(_) => log::info!("Start Menu shortcut updated successfully"),
-                    Err(e) => {
-                        log::error!("Failed to update Start Menu shortcut: {}", e);
-                        return Err(format!("Failed to update Start Menu shortcut: {}", e));
-                    }
-                }
+            log::info!("Cleaning up old installations...");
+            match cleanup_old_installations(paths, Some(ver)) {
+                Ok(_) => log::debug!("Old installations cleaned up successfully"),
+                Err(e) => log::warn!("Failed to clean up old installations (non-critical): {}", e),
             }
-
-            if let Some(ref desktop) = paths.desktop_shortcut {
-                log::info!("Updating Desktop shortcut: {}", desktop.display());
-                match create_windows_shortcut(&dest, desktop) {
-                    Ok(_) => log::info!("Desktop shortcut updated successfully"),
-                    Err(e) => log::warn!("Failed to update Desktop shortcut (non-critical): {}", e),
-                }
-            }
-
-            log::info!("Shortcuts updated successfully");
         }
 
         #[cfg(target_os = "linux")]
